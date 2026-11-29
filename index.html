@@ -23,6 +23,39 @@
   h2 { margin: 0 0 8px; font-size: 22px; }
   .eq { font-size: 34px; text-align: center; margin: 8px 0 0; letter-spacing: .1em; }
   .sub { text-align: center; margin: 0 0 12px; }
+  .lv { letter-spacing: .1em; color: var(--ink); }
+  .stars { color: #e0a33a; letter-spacing: 0; }
+  .q { margin: 4px 0 8px; } .q.center, .sub { text-align: center; }
+  .count { width: 100%; border-collapse: collapse; margin: 0 0 8px; font-size: 16px; }
+  .count th { white-space: nowrap; vertical-align: top; text-align: left; padding: 6px 10px 6px 0; color: var(--sub); font-weight: 400; }
+  .count td { padding: 6px 0; border-bottom: 1px dashed var(--line); line-height: 1.6; }
+  /* 中級：数字と答えのマスを羊の色でそろえる（クリーム色は文字が読めるよう濃いめ） */
+  .n1, .n2, .n3, .n4 { font-weight: 700; font-size: 1.15em; }
+  .n1 { color: #4fa3a3; } .n2 { color: #7fa83f; } .n3 { color: #c08f55; } .n4 { color: #e97f45; }
+  .sub .box { width: 1.6em; height: 1.6em; margin: 0 .15em; border-width: 3px; background: #fff; }
+  .wbox { display: inline-flex; gap: 4px; margin-top: 4px; }
+  .box.sm { width: 1.15em; height: 1.15em; border-width: 2px; background: #fff; vertical-align: middle; }
+  .box.c1 { border-color: #4fa3a3; } .box.c2 { border-color: #7fa83f; } .box.c3 { border-color: #c08f55; } .box.c4 { border-color: #e97f45; }
+  .t1 { color: #4fa3a3; } .t2 { color: #7fa83f; } .t3 { color: #c08f55; } .t4 { color: #e97f45; }
+  .t1, .t2, .t3, .t4 { font-weight: 700; }
+  /* はがきの吹き出しと同じ見た目（枠の色・角の丸み・字間・余白の比率をはがきに合わせる） */
+  .hb { display: inline-block; white-space: nowrap; background: #fffdf6; border: .2em solid var(--c); border-radius: 2em;
+        padding: .21em .71em; font-size: 16px; letter-spacing: .15em; color: #2a2420; line-height: 1.5; }
+  /* 文字は消す（はがきと同じ長さの吹き出しにするため、文字は透明にして幅だけ残す） */
+  .hb { color: transparent; user-select: none; }
+  .count td.code-s { font-size: 17px; letter-spacing: .02em; white-space: nowrap; }
+  .boxes { letter-spacing: .15em; color: var(--sub); }
+  .code { font-size: 22px; text-align: center; letter-spacing: .12em; background: #f7f4ec; border-radius: 12px; padding: 8px 4px; margin: 4px 0 6px; word-break: break-all; }
+  .route { font-size: 16px; line-height: 1.7; } .route span { white-space: nowrap; }
+  .ring { position: relative; width: 230px; height: 230px; margin: 30px auto 8px; border: 2px dashed var(--line); border-radius: 50%; }
+  .ring span { position: absolute; transform: translate(-50%, -50%); font-size: 22px; line-height: 1; }
+  .ring .mark { left: 50%; top: -14px; font-size: 12px; color: var(--sub); background: #fff; padding: 0 6px; }
+  .ring .center { left: 50%; top: 50%; font-size: 34px; }
+  .q .grp { white-space: nowrap; }
+  .sub .grp { display: inline-flex; white-space: nowrap; }
+  .q .box { width: 1.4em; height: 1.4em; margin: 0 .1em; vertical-align: -.35em; background: #fff; }
+  .eng .grp { display: inline-flex; white-space: nowrap; }
+  .eng { font-size: 18px; letter-spacing: .06em; font-weight: 700; display: flex; justify-content: center; align-items: center; gap: 4px; flex-wrap: wrap; }
   .box { display: inline-block; width: 1.3em; height: 1.3em; border: 2px solid var(--sub); border-radius: 4px; vertical-align: -.3em; }
   form.check { background: #f7f4ec; border-radius: 14px; padding: 12px; margin: 10px 0 14px; }
   form.check label { font-size: 15px; color: var(--sub); }
@@ -56,7 +89,7 @@
 </header>
 <main>
   <noscript><p>ヒントを開くのに JavaScript を使います。ブラウザの設定で JavaScript を有効にしてください。</p></noscript>
-  <p class="intro">年賀状の謎は解けましたか？<br>答え合わせだけもできます。そのあとに、おまけの謎もどうぞ。</p>
+  <p class="intro">年賀状の謎は解けましたか？<br>答え合わせだけもできます。そのあとに、おまけの謎（初級・中級・上級・エクストラ）もどうぞ。<br>エクストラは、はがきの謎と おまけの謎2を 解いてから どうぞ。</p>
   
 <article class="puzzle" id="main">
   <p class="label">はがきの謎</p>
@@ -68,15 +101,15 @@
     <p class="result" role="status" aria-live="polite"></p>
   </form>
   <p class="lead">ヒントは1つずつ開いてください。ヒント3は、答えの一歩手前です。</p>
-  <section class="step"><button class="open" data-target="main-h1">ヒント1 を見る</button><div class="reveal" id="main-h1" hidden data-enc="PHA+576K44Gu5q+b44KS5YiI44KL44GT44Go44KS44CM44GR44GM44KK44CN44Go44GE44GE44G+44GZ44CC44CM5q+b44KSIOOBi+OCi+OAjeOCkuOAgeaWh+Wtl+OBruipseOBqOOBl+OBpuiqreOCk+OBp+OBv+OBvuOBl+OCh+OBhuOAgjwvcD4="></div></section><section class="step"><button class="open" data-target="main-h2">ヒント2 を見る</button><div class="reveal" id="main-h2" hidden data-enc="PHA+5ZC544GN5Ye644GX44Gu5paH5a2X44GL44KJ44CM44GR44CN44KS44CB44Gc44KT44G25Y+W44Gj44Gm44G/44G+44GX44KH44GG44CC5rC06Imy44Gu576K44Gu44CM44GR44GX44GR44GX44GR44G+44GR44GE44CN44Gv44CB44Gp44KT44Gq6KiA6JGJ44Gr44Gq44KK44G+44GZ44GL77yfPC9wPg=="></div></section><section class="step"><button class="open" data-target="main-h3">ヒント3 を見る</button><div class="reveal" id="main-h3" hidden data-enc="PHA+44CM44GR44CN44KS5Y+W44KL44Go44CBNOOBpOOBruiogOiRieOBr+OAgOOBl+OBl+OBvuOBhO+8j+OBguOBleOBsu+8j+OCj+OCieOBhO+8j+OBm+OBjeOBr+OCk+OAguOBneOCjOOBnuOCjOOBrumgreOBruaWh+Wtl+OCkuOAgeWQjOOBmOiJsuOBruODnuOCueOBuOOAgjwvcD4="></div></section>
+  <section class="step"><button class="open" data-target="main-h1">ヒント1 を見る</button><div class="reveal" id="main-h1" hidden data-enc="PHA+576K44Gu5q+b44KS5YiI44KL44GT44Go44KS44CM44GR44GM44KK44CN44Go44GE44GE44G+44GZ44CC44CM5q+b44KSIOOBi+OCi+OAjeOCkuOAgeaWh+Wtl+OBruipseOBqOOBl+OBpuiqreOCk+OBp+OBv+OBvuOBl+OCh+OBhuOAgjwvcD4="></div></section><section class="step"><button class="open" data-target="main-h2">ヒント2 を見る</button><div class="reveal" id="main-h2" hidden data-enc="PHA+5ZC544GN5Ye644GX44Gu5paH5a2X44GL44KJ44CM44GR44CN44KS44CB44Gc44KT44G25Y+W44Gj44Gm44G/44G+44GX44KH44GG44CC5rC06Imy44Gu576K44Gu44CM44GR44GX44GR44GX44GR44G+44GR44GE44CN44Gv44CB44Gp44KT44Gq6KiA6JGJ44Gr44Gq44KK44G+44GZ44GL77yfPC9wPg=="></div></section><section class="step"><button class="open" data-target="main-h3">ヒント3 を見る</button><div class="reveal" id="main-h3" hidden data-enc="PHA+44CM44GR44CN44KS5Y+W44KL44Go44CBNOOBpOOBruiogOiRieOBr+OAgOOBl+OBl+OBvuOBhO+8j+OBguOCk+OBk+OCguOBoe+8j+OCj+OBteOBj++8j+OBm+OBhOOBmOOCk+OAguOBneOCjOOBnuOCjOOBrumgreOBruaWh+Wtl+OCkuOAgeWQjOOBmOiJsuOBruODnuOCueOBuOOAgjwvcD4="></div></section>
   <section class="step final">
     <button class="open danger" data-target="main-ans">答えと解説を見る</button>
     <div class="ask" hidden><p class="askmsg">答えと解説を見ますか？</p><button class="yes">はい、答えを見る</button><button class="no">やめておく</button></div>
-    <div class="reveal" id="main-ans" hidden data-enc="PHAgY2xhc3M9ImFucyI+44GT44Gf44GI44CAPGI+44GX44GC44KP44GbPC9iPjwvcD48cCBjbGFzcz0iZXhwIj7jgIzmr5vjgpIg44GL44KL44CN44Gv44CB576K44Gu44GK5LiW6Kmx44Gn44GC44KK44CB44CM44GR44CN44Gu5a2X44KS5YiI44KK5Y+W44KM44Go44GE44GG5ZCI5Zuz44Gn44KC44GC44KK44G+44GX44Gf44CC5ZC544GN5Ye644GX44GL44KJ44CM44GR44CN44KS5Y+W44KL44Go44CBPC9wPjx1bCBjbGFzcz0id29yZHMiPjxsaT48c3BhbiBjbGFzcz0iZG90IiBzdHlsZT0iLS1jOiM3ZmMwYzAiPjwvc3Bhbj7jgZHjgZfjgZHjgZfjgZHjgb7jgZHjgYQg4oaSIDxiPuOBlzwvYj7jgZfjgb7jgYTvvIjnjYXlrZDoiJ7vvIk8L2xpPjxsaT48c3BhbiBjbGFzcz0iZG90IiBzdHlsZT0iLS1jOiNhYWNiNmEiPjwvc3Bhbj7jgZHjgYLjgZXjgZHjgbLjgZEg4oaSIDxiPuOBgjwvYj7jgZXjgbLvvIjliJ3ml6Xjga7lh7rjga7mnJ3ml6XvvIk8L2xpPjxsaT48c3BhbiBjbGFzcz0iZG90IiBzdHlsZT0iLS1jOiNlNmM0OWUiPjwvc3Bhbj7jgZHjgo/jgZHjgonjgYTjgZEg4oaSIDxiPuOCjzwvYj7jgonjgYTvvIjnrJHjgYTvvIk8L2xpPjxsaT48c3BhbiBjbGFzcz0iZG90IiBzdHlsZT0iLS1jOiNmN2E2NzYiPjwvc3Bhbj7jgZvjgZHjgY3jgZHjga/jgZHjgpMg4oaSIDxiPuOBmzwvYj7jgY3jga/jgpPvvIjotaTpo6/vvIk8L2xpPjwvdWw+PHAgY2xhc3M9ImV4cCI+6aCt44Gu5paH5a2X44KS6Imy44Gu44Oe44K544Gr5YWl44KM44KL44Go44CM44GX44GC44KP44Gb44CN44CCPGJyPuOBl+OBguOCj+OBm+OBquS4gOW5tOOBqyDjgarjgorjgb7jgZnjgojjgYbjgavjgII8L3A+"></div>
+    <div class="reveal" id="main-ans" hidden data-enc="PHAgY2xhc3M9ImFucyI+44GT44Gf44GI44CAPGI+44GX44GC44KP44GbPC9iPjwvcD48cCBjbGFzcz0iZXhwIj7jgIzmr5vjgpIg44GL44KL44CN44Gv44CB576K44Gu44GK5LiW6Kmx44Gn44GC44KK44CB44CM44GR44CN44Gu5a2X44KS5YiI44KK5Y+W44KM44Go44GE44GG5ZCI5Zuz44Gn44KC44GC44KK44G+44GX44Gf44CC5ZC544GN5Ye644GX44GL44KJ44CM44GR44CN44KS5Y+W44KL44Go44CBPC9wPjx1bCBjbGFzcz0id29yZHMiPjxsaT48c3BhbiBjbGFzcz0iZG90IiBzdHlsZT0iLS1jOiM3ZmMwYzAiPjwvc3Bhbj7jgZHjgZfjgZHjgZfjgZHjgb7jgZHjgYQg4oaSIDxiPuOBlzwvYj7jgZfjgb7jgYTvvIjnjYXlrZDoiJ7vvIk8L2xpPjxsaT48c3BhbiBjbGFzcz0iZG90IiBzdHlsZT0iLS1jOiNhYWNiNmEiPjwvc3Bhbj7jgZHjgYLjgZHjgpPjgZPjgZHjgoLjgZHjgaHjgZEg4oaSIDxiPuOBgjwvYj7jgpPjgZPjgoLjgaHvvIjjgYLjgpPjgZPppIXvvIk8L2xpPjxsaT48c3BhbiBjbGFzcz0iZG90IiBzdHlsZT0iLS1jOiNlNmM0OWUiPjwvc3Bhbj7jgo/jgZHjgbXjgY/jgZEg4oaSIDxiPuOCjzwvYj7jgbXjgY/vvIjlkozmnI3vvIk8L2xpPjxsaT48c3BhbiBjbGFzcz0iZG90IiBzdHlsZT0iLS1jOiNmN2E2NzYiPjwvc3Bhbj7jgZvjgZHjgYTjgZjjgZHjgpPjgZEg4oaSIDxiPuOBmzwvYj7jgYTjgZjjgpPvvIjmiJDkurrjga7ml6XvvIk8L2xpPjwvdWw+PHAgY2xhc3M9ImV4cCI+6aCt44Gu5paH5a2X44KS6Imy44Gu44Oe44K544Gr5YWl44KM44KL44Go44CM44GX44GC44KP44Gb44CN44CCPGJyPuOBl+OBguOCj+OBm+OBquS4gOW5tOOBqyDjgarjgorjgb7jgZnjgojjgYbjgavjgII8L3A+"></div>
   </section>
 </article>
 <article class="puzzle" id="bonus">
-  <p class="label">おまけの謎</p>
+  <p class="label">おまけの謎1　<span class="lv">初級 <span class="stars">★☆☆</span></span></p>
   <h2>羊が くっつくと</h2>
   <p class="eq">羊 ＋ 大 ＝ ？</p><p class="sub"><span class="box"></span> しい一年に</p>
   <form class="check" data-h="547a1108,289c4280,1e7d5731,63fcc057,133a095f">
@@ -90,6 +123,57 @@
     <button class="open danger" data-target="bonus-ans">答えと解説を見る</button>
     <div class="ask" hidden><p class="askmsg">答えと解説を見ますか？</p><button class="yes">はい、答えを見る</button><button class="no">やめておく</button></div>
     <div class="reveal" id="bonus-ans" hidden data-enc="PHAgY2xhc3M9ImFucyI+44GT44Gf44GI44CAPGI+576OPC9iPu+8iOOBhuOBpOOBj+OBl+OBhO+8iTwvcD48cCBjbGFzcz0iZXhwIj7nvorjga7kuIvjgavlpKfjgpLnva7jgY/jgajjgIznvo7jgI3jgII8YnI+576O44GX44GE5LiA5bm044GrIOOBquOCiuOBvuOBmeOCiOOBhuOBq+OAgjwvcD4="></div>
+  </section>
+</article>
+<article class="puzzle" id="bonus2">
+  <p class="label">おまけの謎2　<span class="lv">中級 <span class="stars">★★☆</span></span></p>
+  <h2>眠れない夜に</h2>
+  <p class="q">眠れない夜、羊を数えることにしました。</p><table class="count"><tr><th>羊が<span class="n1">1</span>匹</th><td>羽子板で 羽根を打ち合う遊び<br><span class="wbox"><span class="box sm c1"></span><span class="box sm c1"></span><span class="box sm c1"></span><span class="box sm c1"></span></span></td></tr><tr><th>羊が<span class="n2">2</span>匹</th><td>年の はじめの日の出<br><span class="wbox"><span class="box sm c2"></span><span class="box sm c2"></span><span class="box sm c2"></span><span class="box sm c2"></span><span class="box sm c2"></span></span></td></tr><tr><th>羊が<span class="n3">3</span>匹</th><td>1月7日に食べる、七草を入れた もの<br><span class="wbox"><span class="box sm c3"></span><span class="box sm c3"></span><span class="box sm c3"></span></span></td></tr><tr><th>羊が<span class="n4">4</span>匹</th><td>新年に はじめて筆で書くこと<br><span class="wbox"><span class="box sm c4"></span><span class="box sm c4"></span><span class="box sm c4"></span><span class="box sm c4"></span></span></td></tr></table><p class="q">数え終わるころ、見えてくるものは？</p><p class="sub"><span class="box c1"></span><span class="box c2"></span><span class="box c3"></span><span class="box c4"></span></p>
+  <form class="check" data-h="3afb0beb,5244d8a6">
+    <label for="bonus2-a">答え合わせ（答えを見ずに、たしかめる）</label>
+    <div class="row"><input id="bonus2-a" autocomplete="off" placeholder="答えを入れる"><button>たしかめる</button></div>
+    <p class="result" role="status" aria-live="polite"></p>
+  </form>
+  <p class="lead">ヒントは1つずつ開いてください。ヒント3は、答えの一歩手前です。</p>
+  <section class="step"><button class="open" data-target="bonus2-h1">ヒント1 を見る</button><div class="reveal" id="bonus2-h1" hidden data-enc="PHA+44G+44GaNOOBpOOBruiogOiRieOCkuOAgeKWoeOBruaVsOOBq+WQiOOCj+OBm+OBpuetlOOBiOOBvuOBl+OCh+OBhuOAguOBqeOCjOOCguOBiuato+aciOOChOWGrOOBruiogOiRieOBp+OBmeOAgjwvcD4="></div></section><section class="step"><button class="open" data-target="bonus2-h2">ヒント2 を見る</button><div class="reveal" id="bonus2-h2" hidden data-enc="PHA+44CM576K44GM4peL5Yy544CN44Gu5pWw44GM44CB44Gd44Gu6KiA6JGJ44Gu5L2V5paH5a2X55uu44KS5ou+44GG44GL44KS6KGo44GX44Gm44GE44G+44GZ44CCPC9wPg=="></div></section><section class="step"><button class="open" data-target="bonus2-h3">ヒント3 を見る</button><div class="reveal" id="bonus2-h3" hidden data-enc="PHA+NOOBpOOBruiogOiRieOBr+OAgOOBr+OBreOBpOOBje+8j+OBr+OBpOOBsuOBruOBp++8j+OBiuOBi+OChu+8j+OBi+OBjeOBnuOCgeOAgjHmloflrZfnm67jg7sy5paH5a2X55uu44O7M+aWh+Wtl+ebruODuzTmloflrZfnm67jgpLmi77jgYTjgb7jgZnjgII8L3A+"></div></section>
+  <section class="step final">
+    <button class="open danger" data-target="bonus2-ans">答えと解説を見る</button>
+    <div class="ask" hidden><p class="askmsg">答えと解説を見ますか？</p><button class="yes">はい、答えを見る</button><button class="no">やめておく</button></div>
+    <div class="reveal" id="bonus2-ans" hidden data-enc="PHAgY2xhc3M9ImFucyI+44GT44Gf44GI44CAPGI+44Gv44Gk44KG44KBPC9iPu+8iOWIneWkou+8iTwvcD48cCBjbGFzcz0iZXhwIj7nvorjgYwx5Yy544Gq44KJMeaWh+Wtl+ebruOAgTLljLnjgarjgoky5paH5a2X55uu4oCm44Go5ou+44GE44G+44GZ44CCPC9wPjx1bCBjbGFzcz0id29yZHMiPjxsaT7nvorjgYwx5Yy544CAPGI+44GvPC9iPuOBreOBpOOBje+8iOe+veagueOBpOOBje+8iTwvbGk+PGxpPue+iuOBjDLljLnjgIDjga88Yj7jgaQ8L2I+44Gy44Gu44Gn77yI5Yid5pel44Gu5Ye677yJPC9saT48bGk+576K44GMM+WMueOAgOOBiuOBizxiPuOChjwvYj7vvIjkuIPojYnjgYzjgobvvIk8L2xpPjxsaT7nvorjgYw05Yy544CA44GL44GN44GePGI+44KBPC9iPu+8iOabuOOBjeWIneOCge+8iTwvbGk+PC91bD48cCBjbGFzcz0iZXhwIj7nvorjgpLmlbDjgYjjgabnnKDjgaPjgZ/jgonjgIHopovjgYjjgabjgY/jgovjga7jga/jgIzjga/jgaTjgobjgoHjgI3jgII8YnI+44KI44GE5Yid5aSi44KS44CCPC9wPg=="></div>
+  </section>
+</article>
+<article class="puzzle" id="bonus3">
+  <p class="label">おまけの謎3　<span class="lv">上級 <span class="stars">★★★</span></span></p>
+  <h2>羊から はじまる道</h2>
+  <p class="q center route"><span>ひつじ →</span> <span>うさぎ →</span> <span>いのしし →</span> <span>とら →</span> <span>うま</span></p><div class="ring"><span class="mark">ねずみ</span><span style="left:50.0%;top:10.0%">か</span><span style="left:70.0%;top:15.4%">ま</span><span style="left:84.6%;top:30.0%">し</span><span style="left:90.0%;top:50.0%">い</span><span style="left:84.6%;top:70.0%">ふ</span><span style="left:70.0%;top:84.6%">く</span><span style="left:50.0%;top:90.0%">に</span><span style="left:30.0%;top:84.6%">よ</span><span style="left:15.4%;top:70.0%">ろ</span><span style="left:10.0%;top:50.0%">ん</span><span style="left:15.4%;top:30.0%">は</span><span style="left:30.0%;top:15.4%">と</span><span class="center">🐑</span></div><p class="sub"><span class="box"></span><span class="box"></span><span class="box"></span><span class="box"></span><span class="box"></span></p>
+  <form class="check" data-h="86efb78c,5f4109f0,69fee7c5,7d9e6fc7,87acbda3">
+    <label for="bonus3-a">答え合わせ（答えを見ずに、たしかめる）</label>
+    <div class="row"><input id="bonus3-a" autocomplete="off" placeholder="答えを入れる"><button>たしかめる</button></div>
+    <p class="result" role="status" aria-live="polite"></p>
+  </form>
+  <p class="lead">ヒントは1つずつ開いてください。ヒント3は、答えの一歩手前です。</p>
+  <section class="step"><button class="open" data-target="bonus3-h1">ヒント1 を見る</button><div class="reveal" id="bonus3-h1" hidden data-enc="PHA+5YaG44Gr44Gq44KJ44KT44Gg5paH5a2X44GvMTLlgIvjgIIxMuWAi+OBquOCieOBtuWLleeJqeOBqOOBhOOBiOOBsO+8nzwvcD4="></div></section><section class="step"><button class="open" data-target="bonus3-h2">ヒント2 を見る</button><div class="reveal" id="bonus3-h2" hidden data-enc="PHA+5Y2B5LqM5pSv77yI44Gt44O744GG44GX44O744Go44KJ44O744GG44O744Gf44Gk44O744G/44O744GG44G+44O744Gy44Gk44GY44O744GV44KL44O744Go44KK44O744GE44Gs44O744GE77yJ44KS44CB44Gt44Ga44G/44Gu5L2N572u44GL44KJ5pmC6KiI5Zue44KK44GrMeaWh+Wtl+OBmuOBpOW9k+OBpuOBr+OCgeOBvuOBmeOAgjwvcD4="></div></section><section class="step"><button class="open" data-target="bonus3-h3">ヒント3 を見る</button><div class="reveal" id="bonus3-h3" hidden data-enc="PHA+44Gy44Gk44GY44GvOOeVquebruOBquOBruOBp+OAgeOBreOBmuOBv+OBi+OCieaZguioiOWbnuOCiuOBqzfjgaTpgLLjgpPjgaDmloflrZfvvIjmmYLoqIjjga435pmC44Gu5L2N572u77yJ77yd44CM44KI44CN44CC57aa44GR44Gm44CB44GG44GV44GO44O744GE44Gu44GX44GX44O744Go44KJ44O744GG44G+44CCPC9wPg=="></div></section>
+  <section class="step final">
+    <button class="open danger" data-target="bonus3-ans">答えと解説を見る</button>
+    <div class="ask" hidden><p class="askmsg">答えと解説を見ますか？</p><button class="yes">はい、答えを見る</button><button class="no">やめておく</button></div>
+    <div class="reveal" id="bonus3-ans" hidden data-enc="PHAgY2xhc3M9ImFucyI+44GT44Gf44GI44CAPGI+44KI44GE44Go44GX44GrPC9iPu+8iOiJr+OBhOW5tOOBq++8iTwvcD48cCBjbGFzcz0iZXhwIj7lhobjga4xMuaWh+Wtl+OBr+OAgeWNgeS6jOaUr+OBrumghueVquOBp+OBl+OBn+OAguOBhOOBoeOBsOOCk+S4iuOBruOAjOOBreOBmuOBv+OAjeOBi+OCieaZguioiOWbnuOCiuOBq+OAgeOBhuOBl+ODu+OBqOOCieODu+OBhuOBleOBjuKApuOBqOW9k+OBpuOBr+OCgeOBvuOBmeOAgjwvcD48dWwgY2xhc3M9IndvcmRzIj48bGk+44Gy44Gk44GY77yIOOeVquebruODuzfmmYLjga7kvY3nva7vvInihpIgPGI+44KIPC9iPjwvbGk+PGxpPuOBhuOBleOBju+8iDTnlarnm67jg7sz5pmC44Gu5L2N572u77yJ4oaSIDxiPuOBhDwvYj48L2xpPjxsaT7jgYTjga7jgZfjgZfvvIgxMueVquebruODuzEx5pmC44Gu5L2N572u77yJ4oaSIDxiPuOBqDwvYj48L2xpPjxsaT7jgajjgonvvIgz55Wq55uu44O7MuaZguOBruS9jee9ru+8ieKGkiA8Yj7jgZc8L2I+PC9saT48bGk+44GG44G+77yIN+eVquebruODuzbmmYLjga7kvY3nva7vvInihpIgPGI+44GrPC9iPjwvbGk+PC91bD48cCBjbGFzcz0iZXhwIj7jgbLjgaTjgZjlubTjgYzjgIHjgojjgYTlubTjgasg44Gq44KK44G+44GZ44KI44GG44Gr44CCPC9wPg=="></div>
+  </section>
+</article>
+<article class="puzzle" id="bonus4">
+  <p class="label">おまけの謎4　<span class="lv">エクストラ <span class="stars">★★★★</span></span></p>
+  <h2>もっと眠れない夜に</h2>
+  <p class="q">もっと眠れない夜、羊の<b>毛</b>を刈って<b>数える</b>ことにしました。</p><table class="count"><tr><th>羊の<span class="n1">毛</span></th><td><span class="hb" style="--c:#a2d3d3" aria-hidden="true">けしけしけまけい</span></td></tr><tr><th>羊の<span class="n2">毛</span></th><td><span class="hb" style="--c:#c9df98" aria-hidden="true">けあけんこけもけちけ</span></td></tr><tr><th>羊の<span class="n3">毛</span></th><td><span class="hb" style="--c:#f2dcc4" aria-hidden="true">わけふくけ</span></td></tr><tr><th>羊の<span class="n4">毛</span></th><td><span class="hb" style="--c:#fcc19e" aria-hidden="true">せけいじけんけ</span></td></tr></table><p class="sub"><span class="grp"><span class="box c1"></span><span class="box c2"></span><span class="box c3"></span><span class="box c4"></span></span></p>
+  <form class="check" data-h="3a1f3735,5f6cbc38,4d83da4f,a36fd24e">
+    <label for="bonus4-a">答え合わせ（答えを見ずに、たしかめる）</label>
+    <div class="row"><input id="bonus4-a" autocomplete="off" placeholder="答えを入れる"><button>たしかめる</button></div>
+    <p class="result" role="status" aria-live="polite"></p>
+  </form>
+  <p class="lead">ヒントは1つずつ開いてください。ヒント3は、答えの一歩手前です。</p>
+  <section class="step"><button class="open" data-target="bonus4-h1">ヒント1 を見る</button><div class="reveal" id="bonus4-h1" hidden data-enc="PHA+44GT44Gu5ZC544GN5Ye644GX44CB44Gp44GT44GL44Gn6KaL44G+44Gb44KT44Gn44GX44Gf44GL77yfPC9wPg=="></div></section><section class="step"><button class="open" data-target="bonus4-h2">ヒント2 を見る</button><div class="reveal" id="bonus4-h2" hidden data-enc="PHA+44Gv44GM44GN44Gu5ZC544GN5Ye644GX44Gn44GZ44CC44GK44G+44GR44Gu6KyOMuOBruOCiOOBhuOBq+aVsOOBiOOBvuOBmeOAguaVsOOBiOOCi+OBruOBr+OAgeWIiOOBo+OBn+avm++8iOOBke+8ieOBruaVsOOAguOAjOOBkeOAjeOBjDTmnKzjgarjgonjgIHliIjjgaPjgZ/jgYLjgajjga7oqIDokYnjga405paH5a2X55uu44KS5ou+44GE44G+44GZ44CCPC9wPg=="></div></section><section class="step"><button class="open" data-target="bonus4-h3">ヒント3 を見る</button><div class="reveal" id="bonus4-h3" hidden data-enc="PHA+44CM44GR44CN44Gu5pWw44Gv44CAPHNwYW4gY2xhc3M9InQxIj7msLToibI8L3NwYW4+NOODuzxzcGFuIGNsYXNzPSJ0MiI+6buE57eRPC9zcGFuPjXjg7s8c3BhbiBjbGFzcz0idDMiPuOCr+ODquODvOODoDwvc3Bhbj4y44O7PHNwYW4gY2xhc3M9InQ0Ij7jgqrjg6zjg7Pjgrg8L3NwYW4+M+OAguOBl+OBl+OBvuOBhOOBrjTmloflrZfnm67jga/jgIzjgYTjgI3jgIHjgYLjgpPjgZPjgoLjgaHjga415paH5a2X55uu44Gv44CM44Gh44CN44CCPC9wPg=="></div></section>
+  <section class="step final">
+    <button class="open danger" data-target="bonus4-ans">答えと解説を見る</button>
+    <div class="ask" hidden><p class="askmsg">答えと解説を見ますか？</p><button class="yes">はい、答えを見る</button><button class="no">やめておく</button></div>
+    <div class="reveal" id="bonus4-ans" hidden data-enc="PHAgY2xhc3M9ImFucyI+44GT44Gf44GI44CAPGI+44GE44Gh44G144GYPC9iPu+8iOS4gOWvjOWjq++8iTwvcD48cCBjbGFzcz0iZXhwIj7liIjjgaPjgZ/mr5vvvIjjgZHvvInjga7mlbDjgYzjgIHmi77jgYbmloflrZfjga7nlarlj7fjgafjgZfjgZ/jgII8L3A+PHVsIGNsYXNzPSJ3b3JkcyI+PGxpPjxzcGFuIGNsYXNzPSJkb3QiIHN0eWxlPSItLWM6IzRmYTNhMyI+PC9zcGFuPuOBkeOBl+OBkeOBl+OBkeOBvuOBkeOBhOOAgOavmzTmnKwg4oaSIOOBl+OBl+OBvjxiPuOBhDwvYj48L2xpPjxsaT48c3BhbiBjbGFzcz0iZG90IiBzdHlsZT0iLS1jOiM3ZmE4M2YiPjwvc3Bhbj7jgZHjgYLjgZHjgpPjgZPjgZHjgoLjgZHjgaHjgZHjgIDmr5s15pysIOKGkiDjgYLjgpPjgZPjgoI8Yj7jgaE8L2I+PC9saT48bGk+PHNwYW4gY2xhc3M9ImRvdCIgc3R5bGU9Ii0tYzojYzA4ZjU1Ij48L3NwYW4+44KP44GR44G144GP44GR44CA5q+bMuacrCDihpIg44KPPGI+44G1PC9iPuOBjzwvbGk+PGxpPjxzcGFuIGNsYXNzPSJkb3QiIHN0eWxlPSItLWM6I2U5N2Y0NSI+PC9zcGFuPuOBm+OBkeOBhOOBmOOBkeOCk+OBkeOAgOavmzPmnKwg4oaSIOOBm+OBhDxiPuOBmDwvYj7jgpM8L2xpPjwvdWw+PHAgY2xhc3M9ImV4cCI+44CM5LiA5a+M5aOr77yI44GE44Gh44G144GY77yJIOS6jOm3uSDkuInojITlrZDjgI3jga/jgIHliJ3lpKLjgavopovjgovjgajnuIHotbfjgYzjgojjgYTjgajjgZXjgozjgovjgoLjga7jga7poIbnlarjgafjgZnjgII8YnI+576K44Gf44Gh44Gv44CM44GX44GC44KP44Gb44CN44Gu6KOP44Gr44CB44GE44Gh44Gw44KT57iB6LW344Gu44KI44GE5Yid5aSi44KSIOOBi+OBj+OBl+OBpuOBhOOBvuOBl+OBn+OAgjxicj7jgYrjgb7jgZHjga7orI4y44Gu44CM44Gv44Gk44KG44KB44CN44Gr44CB5a+M5aOr5bGx44GM5Ye644Gm44GN44G+44GZ44KI44GG44Gr44CCPC9wPg=="></div>
   </section>
 </article>
 </main>
