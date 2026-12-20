@@ -79,6 +79,14 @@
   .words li { padding: 2px 0; }
   .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--c); margin-right: 8px; }
   footer { text-align: center; color: var(--sub); font-size: 14px; padding: 0 16px 32px; }
+  footer .bye { margin: 0 0 28px; }
+  /* 問い合わせ先（サイトの一番下。点線で区切って控えめに） */
+  .contact { max-width: 528px; margin: 0 auto; padding: 20px 0 0; border-top: 2px dashed var(--line); }
+  .contact .ttl { margin: 0 0 10px; font-size: 14px; letter-spacing: .08em; }
+  .contact dl { display: inline-grid; grid-template-columns: auto auto; gap: 6px 10px; margin: 0; text-align: left; align-items: center; }
+  .contact dt { font-size: 12px; letter-spacing: .1em; color: var(--sub); background: #f7f4ec; border-radius: 999px; padding: 1px 10px; text-align: center; }
+  .contact dd { margin: 0; font-size: 15px; word-break: break-all; }
+  .contact a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
 </style>
 </head>
 <body>
@@ -177,7 +185,16 @@
   </section>
 </article>
 </main>
-<footer>今年もよろしくお願いいたします</footer>
+<footer>
+  <p class="bye">今年もよろしくお願いいたします</p>
+  <div class="contact">
+    <p class="ttl">ご不明点やご意見・ご感想はこちらまで</p>
+    <dl>
+      <dt>メール</dt><dd><a href="mailto:t.morono@gmail.com">t.morono@gmail.com</a></dd>
+      <dt>LINE</dt><dd><a href="https://line.me/ti/p/RHad15idwU" target="_blank" rel="noopener">https://line.me/ti/p/RHad15idwU</a></dd>
+    </dl>
+  </div>
+</footer>
 <script>
 (function(){
   var SALT = "hitsuji-2027";
