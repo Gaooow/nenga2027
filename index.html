@@ -64,8 +64,15 @@
   button { font: inherit; cursor: pointer; border-radius: 10px; border: 2px solid var(--ink); background: var(--ink); color: #fff; padding: 10px 14px; }
   .result { margin: 8px 0 0; min-height: 1.5em; font-weight: 700; }
   .result.ok { color: #3f7d3a; } .result.ng { color: #a14d2b; }
-  /* エクストラに正解した人へのプレゼント（ALL CLEAR の画像） */
-  .gift { margin: 4px 0 20px; text-align: center; animation: pop 1.2s ease-out; scroll-margin-top: 12px; }
+  /* 全問正解のおくりもの（ALL CLEAR の画像）と、どの謎に正解したかの印 */
+  .clear { text-align: center; padding: 20px 18px 8px; margin: 22px 0 0; scroll-margin-top: 8px; }
+  .clear h2 { font-size: 20px; letter-spacing: .06em; }
+  .clear .cmsg { margin: 0 0 14px; text-wrap: balance; font-size: 16px; color: var(--sub); }
+  .marks { list-style: none; display: flex; justify-content: center; gap: 14px; padding: 0; margin: 0 0 18px; font-size: 13px; line-height: 1.5; color: var(--sub); }
+  .marks .mk { display: block; width: 34px; height: 34px; margin: 0 auto 4px; border-radius: 50%; border: 2px dashed #cfc8b8; }
+  .marks .on .mk { border: 0; background: var(--c); }
+  .marks .st { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .gift { margin: 4px 0 20px; text-align: center; animation: pop 1.2s ease-out; }
   .gift .gttl { margin: 0 0 8px; letter-spacing: .12em; color: var(--ink); }
   .gift img { display: block; width: 100%; height: auto; border-radius: 6px; box-shadow: 0 2px 14px rgba(90, 70, 40, .16); background: #fbf8ef; }
   .gift .save { display: inline-block; margin: 14px 0 4px; padding: 8px 22px; border-radius: 10px; border: 1px solid #b99a5e; background: #fffdf6; color: var(--ink); text-decoration: none; }
@@ -105,7 +112,7 @@
 </header>
 <main>
   <noscript><p>ヒントを開くのに JavaScript を使います。ブラウザの設定で JavaScript を有効にしてください。</p></noscript>
-  <p class="intro">年賀状の謎は解けましたか？<br>答え合わせだけもできます。そのあとに、おまけの謎（初級・中級・上級・エクストラ）もどうぞ。<br>エクストラは、はがきの謎と おまけの謎2を 解いてから どうぞ。正解すると、プレゼントがあります。</p>
+  <p class="intro">年賀状の謎は解けましたか？<br>答え合わせだけもできます。そのあとに、おまけの謎（初級・中級・上級・エクストラ）もどうぞ。<br>エクストラは、はがきの謎と おまけの謎2を 解いてから どうぞ。<br>全問正解すると、おくりものがあります。</p>
   
 <article class="puzzle" id="main">
   <p class="label">はがきの謎</p>
@@ -116,7 +123,6 @@
     <div class="row"><input id="main-a" autocomplete="off" placeholder="答えを入れる"><button>たしかめる</button></div>
     <p class="result" role="status" aria-live="polite"></p>
   </form>
-  
   <p class="lead">ヒントは1つずつ開いてください。ヒント3は、答えの一歩手前です。</p>
   <section class="step"><button class="open" data-target="main-h1">ヒント1 を見る</button><div class="reveal" id="main-h1" hidden data-enc="PHA+576K44Gu5q+b44KS5YiI44KL44GT44Go44KS44CM44GR44GM44KK44CN44Go44GE44GE44G+44GZ44CC44CM5q+b44KSIOOBi+OCi+OAjeOCkuOAgeaWh+Wtl+OBruipseOBqOOBl+OBpuiqreOCk+OBp+OBv+OBvuOBl+OCh+OBhuOAgjwvcD4="></div></section><section class="step"><button class="open" data-target="main-h2">ヒント2 を見る</button><div class="reveal" id="main-h2" hidden data-enc="PHA+5ZC544GN5Ye644GX44Gu5paH5a2X44GL44KJ44CM44GR44CN44KS44CB44Gc44KT44G25Y+W44Gj44Gm44G/44G+44GX44KH44GG44CC5rC06Imy44Gu576K44Gu44CM44GR44GX44GR44GX44GR44G+44GR44GE44CN44Gv44CB44Gp44KT44Gq6KiA6JGJ44Gr44Gq44KK44G+44GZ44GL77yfPC9wPg=="></div></section><section class="step"><button class="open" data-target="main-h3">ヒント3 を見る</button><div class="reveal" id="main-h3" hidden data-enc="PHA+44CM44GR44CN44KS5Y+W44KL44Go44CBNOOBpOOBruiogOiRieOBr+OAgOOBl+OBl+OBvuOBhO+8j+OBguOCk+OBk+OCguOBoe+8j+OCj+OBteOBj++8j+OBm+OBhOOBmOOCk+OAguOBneOCjOOBnuOCjOOBrumgreOBruaWh+Wtl+OCkuOAgeWQjOOBmOiJsuOBruODnuOCueOBuOOAgjwvcD4="></div></section>
   <section class="step final">
@@ -134,7 +140,6 @@
     <div class="row"><input id="bonus-a" autocomplete="off" placeholder="答えを入れる"><button>たしかめる</button></div>
     <p class="result" role="status" aria-live="polite"></p>
   </form>
-  
   <p class="lead">ヒントは1つずつ開いてください。ヒント3は、答えの一歩手前です。</p>
   <section class="step"><button class="open" data-target="bonus-h1">ヒント1 を見る</button><div class="reveal" id="bonus-h1" hidden data-enc="PHA+44CM576K44CN44Go44CM5aSn44CN44KS44CB44Gy44Go44Gk44Gu5ryi5a2X44Gr57WE44G/5ZCI44KP44Gb44Gm44G/44G+44GX44KH44GG44CCPC9wPg=="></div></section><section class="step"><button class="open" data-target="bonus-h2">ヒント2 を見る</button><div class="reveal" id="bonus-h2" hidden data-enc="PHA+44CM576K44CN44KS5LiK44Gr44CB44CM5aSn44CN44KS5LiL44Gr572u44GN44G+44GZ44CCPC9wPg=="></div></section><section class="step"><button class="open" data-target="bonus-h3">ヒント3 を見る</button><div class="reveal" id="bonus-h3" hidden data-enc="PHA+44CM4pah44GX44GE44CN44Gr5YWl44KL44Gu44Gv44CB44GN44KM44GE44Gq44KC44Gu44KS44G744KB44KL6KiA6JGJ44Gn44GZ44CCPC9wPg=="></div></section>
   <section class="step final">
@@ -152,7 +157,6 @@
     <div class="row"><input id="bonus2-a" autocomplete="off" placeholder="答えを入れる"><button>たしかめる</button></div>
     <p class="result" role="status" aria-live="polite"></p>
   </form>
-  
   <p class="lead">ヒントは1つずつ開いてください。ヒント3は、答えの一歩手前です。</p>
   <section class="step"><button class="open" data-target="bonus2-h1">ヒント1 を見る</button><div class="reveal" id="bonus2-h1" hidden data-enc="PHA+44G+44GaNOOBpOOBruiogOiRieOCkuOAgeKWoeOBruaVsOOBq+WQiOOCj+OBm+OBpuetlOOBiOOBvuOBl+OCh+OBhuOAguOBqeOCjOOCguOBiuato+aciOOChOWGrOOBruiogOiRieOBp+OBmeOAgjwvcD4="></div></section><section class="step"><button class="open" data-target="bonus2-h2">ヒント2 を見る</button><div class="reveal" id="bonus2-h2" hidden data-enc="PHA+44CM576K44GM4peL5Yy544CN44Gu5pWw44GM44CB44Gd44Gu6KiA6JGJ44Gu5L2V5paH5a2X55uu44KS5ou+44GG44GL44KS6KGo44GX44Gm44GE44G+44GZ44CCPC9wPg=="></div></section><section class="step"><button class="open" data-target="bonus2-h3">ヒント3 を見る</button><div class="reveal" id="bonus2-h3" hidden data-enc="PHA+NOOBpOOBruiogOiRieOBr+OAgOOBr+OBreOBpOOBje+8j+OBr+OBpOOBsuOBruOBp++8j+OBiuOBi+OChu+8j+OBi+OBjeOBnuOCgeOAgjHmloflrZfnm67jg7sy5paH5a2X55uu44O7M+aWh+Wtl+ebruODuzTmloflrZfnm67jgpLmi77jgYTjgb7jgZnjgII8L3A+"></div></section>
   <section class="step final">
@@ -170,7 +174,6 @@
     <div class="row"><input id="bonus3-a" autocomplete="off" placeholder="答えを入れる"><button>たしかめる</button></div>
     <p class="result" role="status" aria-live="polite"></p>
   </form>
-  
   <p class="lead">ヒントは1つずつ開いてください。ヒント3は、答えの一歩手前です。</p>
   <section class="step"><button class="open" data-target="bonus3-h1">ヒント1 を見る</button><div class="reveal" id="bonus3-h1" hidden data-enc="PHA+5YaG44Gr44Gq44KJ44KT44Gg5paH5a2X44GvMTLlgIvjgIIxMuWAi+OBquOCieOBtuWLleeJqeOBqOOBhOOBiOOBsO+8nzwvcD4="></div></section><section class="step"><button class="open" data-target="bonus3-h2">ヒント2 を見る</button><div class="reveal" id="bonus3-h2" hidden data-enc="PHA+5Y2B5LqM5pSv77yI44Gt44O744GG44GX44O744Go44KJ44O744GG44O744Gf44Gk44O744G/44O744GG44G+44O744Gy44Gk44GY44O744GV44KL44O744Go44KK44O744GE44Gs44O744GE77yJ44KS44CB44Gt44Ga44G/44Gu5L2N572u44GL44KJ5pmC6KiI5Zue44KK44GrMeaWh+Wtl+OBmuOBpOW9k+OBpuOBr+OCgeOBvuOBmeOAgjwvcD4="></div></section><section class="step"><button class="open" data-target="bonus3-h3">ヒント3 を見る</button><div class="reveal" id="bonus3-h3" hidden data-enc="PHA+44Gy44Gk44GY44GvOOeVquebruOBquOBruOBp+OAgeOBreOBmuOBv+OBi+OCieaZguioiOWbnuOCiuOBqzfjgaTpgLLjgpPjgaDmloflrZfvvIjmmYLoqIjjga435pmC44Gu5L2N572u77yJ77yd44CM44KI44CN44CC57aa44GR44Gm44CB44GG44GV44GO44O744GE44Gu44GX44GX44O744Go44KJ44O744GG44G+44CCPC9wPg=="></div></section>
   <section class="step final">
@@ -188,7 +191,6 @@
     <div class="row"><input id="bonus4-a" autocomplete="off" placeholder="答えを入れる"><button>たしかめる</button></div>
     <p class="result" role="status" aria-live="polite"></p>
   </form>
-  <div class="gift" hidden data-enc="PHAgY2xhc3M9Imd0dGwiPuiomOW/teOBruS4gOaemuOCkiDjganjgYbjgZ48L3A+PGltZyBzcmM9InByZXNlbnQuanBnIiB3aWR0aD0iMTQ0MCIgaGVpZ2h0PSIxODAwIiBhbHQ9IkFMTCBDTEVBUiDlhajllY/mraPop6PjgYrjgoHjgafjgajjgYbjgZTjgZbjgYTjgb7jgZnjgILliJ3ml6Xjga7lh7rjgpLog4zjgavjgZfjgZ/lr4zlo6vlsbHjgYzjgIHnmb3jgYTmr5vjga7pm6rjgajlt7vjgY3op5LjgpLjgaTjgZHjgZ/jgIHjgavjgaPjgZPjgornrJHjgYbnvorjga7poZTjgavjgarjgaPjgabjgYTjgb7jgZnjgILnqbrjgavkuoznvr3jga7pt7njgIHnqJznt5rjgavkuInjgaTjga7ojITlrZDjgIHjgbXjgoLjgajjgavjgIzjgZfjgYLjgo/jgZvjgI3jgajmm7jjgYvjgozjgZ806Imy44Gu5q+b546J44CCIj48YSBjbGFzcz0ic2F2ZSIgaHJlZj0icHJlc2VudC5qcGciIGRvd25sb2FkPSJuZW5nYTIwMjdfYWxsY2xlYXIuanBnIj7nlLvlg4/jgpLkv53lrZjjgZnjgos8L2E+PHAgY2xhc3M9Imdub3RlIj7nlLvlg4/jga7plbfmirzjgZfjgafjgoLkv53lrZjjgafjgY3jgb7jgZnjgII8L3A+"></div>
   <p class="lead">ヒントは1つずつ開いてください。ヒント3は、答えの一歩手前です。</p>
   <section class="step"><button class="open" data-target="bonus4-h1">ヒント1 を見る</button><div class="reveal" id="bonus4-h1" hidden data-enc="PHA+44GT44Gu5ZC544GN5Ye644GX44CB44Gp44GT44GL44Gn6KaL44G+44Gb44KT44Gn44GX44Gf44GL77yfPC9wPg=="></div></section><section class="step"><button class="open" data-target="bonus4-h2">ヒント2 を見る</button><div class="reveal" id="bonus4-h2" hidden data-enc="PHA+44Gv44GM44GN44Gu5ZC544GN5Ye644GX44Gn44GZ44CC44GK44G+44GR44Gu6KyOMuOBruOCiOOBhuOBq+aVsOOBiOOBvuOBmeOAguaVsOOBiOOCi+OBruOBr+OAgeWIiOOBo+OBn+avm++8iOOBke+8ieOBruaVsOOAguOAjOOBkeOAjeOBjDTmnKzjgarjgonjgIHliIjjgaPjgZ/jgYLjgajjga7oqIDokYnjga405paH5a2X55uu44KS5ou+44GE44G+44GZ44CCPC9wPg=="></div></section><section class="step"><button class="open" data-target="bonus4-h3">ヒント3 を見る</button><div class="reveal" id="bonus4-h3" hidden data-enc="PHA+44CM44GR44CN44Gu5pWw44Gv44CAPHNwYW4gY2xhc3M9InQxIj7lt6bkuIo8L3NwYW4+NOODuzxzcGFuIGNsYXNzPSJ0MiI+5Y+z5LiKPC9zcGFuPjXjg7s8c3BhbiBjbGFzcz0idDMiPuW3puS4izwvc3Bhbj4y44O7PHNwYW4gY2xhc3M9InQ0Ij7lj7PkuIs8L3NwYW4+M+OAguOBl+OBl+OBvuOBhOOBrjTmloflrZfnm67jga/jgIzjgYTjgI3jgIHjgYLjgpPjgZPjgoLjgaHjga415paH5a2X55uu44Gv44CM44Gh44CN44CCPC9wPg=="></div></section>
   <section class="step final">
@@ -197,6 +199,12 @@
     <div class="reveal" id="bonus4-ans" hidden data-enc="PHAgY2xhc3M9ImFucyI+44GT44Gf44GI44CAPGI+44GE44Gh44G144GYPC9iPu+8iOS4gOWvjOWjq++8iTwvcD48cCBjbGFzcz0iZXhwIj7liIjjgaPjgZ/mr5vvvIjjgZHvvInjga7mlbDjgYzjgIHmi77jgYbmloflrZfjga7nlarlj7fjgafjgZfjgZ/jgII8L3A+PHVsIGNsYXNzPSJ3b3JkcyI+PGxpPjxzcGFuIGNsYXNzPSJkb3QiIHN0eWxlPSItLWM6IzRmYTNhMyI+PC9zcGFuPuOBkeOBl+OBkeOBl+OBkeOBvuOBkeOBhOOAgOavmzTmnKwg4oaSIOOBl+OBl+OBvjxiPuOBhDwvYj48L2xpPjxsaT48c3BhbiBjbGFzcz0iZG90IiBzdHlsZT0iLS1jOiM3ZmE4M2YiPjwvc3Bhbj7jgZHjgYLjgZHjgpPjgZPjgZHjgoLjgZHjgaHjgZHjgIDmr5s15pysIOKGkiDjgYLjgpPjgZPjgoI8Yj7jgaE8L2I+PC9saT48bGk+PHNwYW4gY2xhc3M9ImRvdCIgc3R5bGU9Ii0tYzojYzA4ZjU1Ij48L3NwYW4+44KP44GR44G144GP44GR44CA5q+bMuacrCDihpIg44KPPGI+44G1PC9iPuOBjzwvbGk+PGxpPjxzcGFuIGNsYXNzPSJkb3QiIHN0eWxlPSItLWM6I2U5N2Y0NSI+PC9zcGFuPuOBm+OBkeOBhOOBmOOBkeOCk+OBkeOAgOavmzPmnKwg4oaSIOOBm+OBhDxiPuOBmDwvYj7jgpM8L2xpPjwvdWw+PHAgY2xhc3M9ImV4cCI+44CM5LiA5a+M5aOr77yI44GE44Gh44G144GY77yJIOS6jOm3uSDkuInojITlrZDjgI3jga/jgIHliJ3lpKLjgavopovjgovjgajnuIHotbfjgYzjgojjgYTjgajjgZXjgozjgovjgoLjga7jga7poIbnlarjgafjgZnjgII8YnI+576K44Gf44Gh44Gv44CM44GX44GC44KP44Gb44CN44Gu6KOP44Gr44CB44GE44Gh44Gw44KT57iB6LW344Gu44KI44GE5Yid5aSi44KSIOOBi+OBj+OBl+OBpuOBhOOBvuOBl+OBn+OAgjxicj7jgYrjgb7jgZHjga7orI4y44Gu44CM44Gv44Gk44KG44KB44CN44Gr44CB5a+M5aOr5bGx44GM5Ye644Gm44GN44G+44GZ44KI44GG44Gr44CCPC9wPg=="></div>
   </section>
 </article>
+<section class="clear" id="clear">
+  <h2>全問正解の おくりもの</h2>
+  <p class="cmsg" role="status">5問すべての答え合わせで正解すると、ここに記念の一枚が届きます。</p>
+  <ul class="marks"><li data-p="main" style="--c:#f3d7a4"><span class="mk" aria-hidden="true"></span>はがき<span class="st">まだ</span></li><li data-p="bonus" style="--c:#9fcfcf"><span class="mk" aria-hidden="true"></span>謎1<span class="st">まだ</span></li><li data-p="bonus2" style="--c:#c3d98f"><span class="mk" aria-hidden="true"></span>謎2<span class="st">まだ</span></li><li data-p="bonus3" style="--c:#ecd3ae"><span class="mk" aria-hidden="true"></span>謎3<span class="st">まだ</span></li><li data-p="bonus4" style="--c:#f6b893"><span class="mk" aria-hidden="true"></span>謎4<span class="st">まだ</span></li></ul>
+  <div class="gift" hidden data-enc="PHAgY2xhc3M9Imd0dGwiPuiomOW/teOBruS4gOaemuOCkiDjganjgYbjgZ48L3A+PGltZyBzcmM9InByZXNlbnQuanBnIiB3aWR0aD0iMTQ0MCIgaGVpZ2h0PSIxODAwIiBhbHQ9IkFMTCBDTEVBUiDlhajllY/mraPop6PjgYrjgoHjgafjgajjgYbjgZTjgZbjgYTjgb7jgZnjgILliJ3ml6Xjga7lh7rjgpLog4zjgavjgZfjgZ/lr4zlo6vlsbHjgYzjgIHnmb3jgYTmr5vjga7pm6rjgajlt7vjgY3op5LjgpLjgaTjgZHjgZ/jgIHjgavjgaPjgZPjgornrJHjgYbnvorjga7poZTjgavjgarjgaPjgabjgYTjgb7jgZnjgILnqbrjgavkuoznvr3jga7pt7njgIHnqJznt5rjgavkuInjgaTjga7ojITlrZDjgIHjgbXjgoLjgajjgavjgIzjgZfjgYLjgo/jgZvjgI3jgajmm7jjgYvjgozjgZ806Imy44Gu5q+b546J44CCIj48YSBjbGFzcz0ic2F2ZSIgaHJlZj0icHJlc2VudC5qcGciIGRvd25sb2FkPSJuZW5nYTIwMjdfYWxsY2xlYXIuanBnIj7nlLvlg4/jgpLkv53lrZjjgZnjgos8L2E+PHAgY2xhc3M9Imdub3RlIj7nlLvlg4/jga7plbfmirzjgZfjgafjgoLkv53lrZjjgafjgY3jgb7jgZnjgII8L3A+"></div>
+</section>
 </main>
 <footer>
   <p class="bye">今年もよろしくお願いいたします</p>
@@ -223,6 +231,22 @@
     var b = unescape(encodeURIComponent(SALT + s)), h = 0x811c9dc5 >>> 0;
     for (var i = 0; i < b.length; i++){ h ^= b.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
     return ("00000000" + h.toString(16)).slice(-8);
+  }
+  // 正解した謎の記録。このブラウザの中だけに残す（保存できない環境では、開いているあいだだけ覚える）
+  var KEY = "nenga2027-solved", solved = {}, ids = [].map.call(document.querySelectorAll(".puzzle"), function(p){ return p.id; });
+  try { JSON.parse(localStorage.getItem(KEY) || "[]").forEach(function(i){ if (ids.indexOf(i) >= 0) solved[i] = 1; }); } catch(e) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(Object.keys(solved))); } catch(e) {} }
+  function left(){ return ids.filter(function(i){ return !solved[i]; }); }
+  function show(){
+    var c = document.getElementById("clear"), n = left().length, g = c.querySelector(".gift");
+    [].forEach.call(c.querySelectorAll(".marks li"), function(li){
+      var on = !!solved[li.getAttribute("data-p")];
+      li.className = on ? "on" : ""; li.querySelector(".st").textContent = on ? "正解" : "まだ";
+    });
+    if (n){ if (n < ids.length) c.querySelector(".cmsg").textContent = "あと" + n + "問 正解すると、ここに記念の一枚が届きます。"; return; }
+    c.querySelector(".cmsg").textContent = "5問すべて 正解です。";
+    if (!g.dataset.done){ g.innerHTML = dec(g.getAttribute("data-enc")); g.dataset.done = "1"; }
+    g.hidden = false;
   }
   // 謎ごとにヒント・答えを開く。答えは「はい、見る」の2段で開く（confirm() はアプリ内ブラウザで出ないことがあるので使わない）
   [].slice.call(document.querySelectorAll(".puzzle")).forEach(function(pz){
@@ -257,16 +281,21 @@
       var v = norm(f.querySelector("input").value), r = f.querySelector(".result");
       if (!v){ r.textContent = "答えを入れてください。"; r.className = "result"; return; }
       var ok = f.getAttribute("data-h").split(",").indexOf(fnv(v)) >= 0;
-      r.textContent = ok ? "せいかい！　おめでとうございます。" : "ちがうようです。ヒントを見てみましょう。";
       r.className = "result " + (ok ? "ok" : "ng");
-      var g = pz.querySelector(".gift");
-      if (ok && g){
-        if (!g.dataset.done){ g.innerHTML = dec(g.getAttribute("data-enc")); g.dataset.done = "1"; }
-        g.hidden = false; f.querySelector("input").blur();
-        g.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      if (!ok){ r.textContent = "ちがうようです。ヒントを見てみましょう。"; return; }
+      var before = left().length;
+      if (!solved[pz.id]){ solved[pz.id] = 1; save(); }
+      var n = left().length;
+      r.textContent = "せいかい！　おめでとうございます。" + (n ? "全問正解まで あと" + n + "問です。" : "全問正解です。");
+      show();
+      if (!n && before){
+        f.querySelector("input").blur();
+        document.getElementById("clear").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
       }
     });
+    if (solved[pz.id]){ var r0 = f.querySelector(".result"); r0.textContent = "この謎は 正解ずみです。"; r0.className = "result ok"; }
   });
+  show();
 })();
 </script>
 </body>
